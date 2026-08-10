@@ -13,7 +13,6 @@ alias 'gprom'='git pull --rebase origin main'
 alias 'gcob'='git checkout -b'
 alias 'gcom'='git checkout main'
 alias 'ls'='eza --icons=always'
-alias 'ls -al'='eza --icons=always -l'
 
 # Starship
 eval "$(starship init zsh)"
