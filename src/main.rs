@@ -16,25 +16,25 @@ fn main() -> std::io::Result<()> {
    println!("{}", "Welcome to Angel's Buzany dotfiles manager!".bright_green());
    
    let scripts_dir = "./src/scripts";
-   let mac_scripts = vec![
-       "install_homebrew.sh", 
-       "install_brew_packages.sh",
-       "install_oh_my_zsh.sh",
-       "copy_config_files.sh",
-       "terminal_config.sh"
+   let osx_scripts = vec![
+       "osx/install_homebrew.sh", 
+       "osx/install_brew_packages.sh",
+       "osx/install_oh_my_zsh.sh",
+       "osx/copy_config_files.sh",
+       "osx/terminal_config.sh"
    ];
    let linux_scripts = vec![
        "linux/arch/install_yay.sh",
        "linux/arch/install_yay_packages.sh",
        "linux/arch/install_pacman_packages.sh",
-       "copy_config_files.sh"
+       "linux/arch/copy_config_files.sh"
    ];
    let os = Command::new("sh").arg("./src/scripts/detect_os.sh").output()?;
    let os_str = String::from_utf8_lossy(&os.stdout);
 
    println!("{} detected", os_str);
    if os_str.contains("MacOS") {
-       for script in mac_scripts {
+       for script in osx_scripts {
            execute_script(scripts_dir, script)?;
        }
    } else if os_str.contains("Linux") {
