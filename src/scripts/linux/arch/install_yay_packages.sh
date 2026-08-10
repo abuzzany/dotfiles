@@ -3,6 +3,7 @@
 yay -S --noconfirm zsh \
                    bat \
                    fzf \
+                   eza \
                    neovim \
                    obsidian \
                    starship ttf-nerd-fonts-symbols-common \
