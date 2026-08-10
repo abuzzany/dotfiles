@@ -9,3 +9,6 @@ source $ZSH/oh-my-zsh.sh
 
 # Aliases
 alias 'cat'='bat'
+
+# Starship
+eval "$(starship init zsh)"

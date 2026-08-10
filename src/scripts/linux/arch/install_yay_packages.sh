@@ -5,6 +5,7 @@ yay -S --noconfirm zsh \
                    fzf \
                    neovim \
                    obsidian \
+                   starship ttf-nerd-fonts-symbols-common
 
 # Validate if oh-my-zsh is installed, if not, install it
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
