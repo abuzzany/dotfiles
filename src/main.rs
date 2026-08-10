@@ -30,6 +30,7 @@ fn main() -> std::io::Result<()> {
        "linux/arch/config/configure_zsh.sh",
        "linux/arch/config/configure_fzf.sh",
        "linux/arch/config/configure_docker.sh",
+       "linux/arch/config/configure_nvim.sh",
    ];
    let os = Command::new("sh").arg("./src/scripts/detect_os.sh").output()?;
    let os_str = String::from_utf8_lossy(&os.stdout);
