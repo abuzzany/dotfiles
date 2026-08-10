@@ -9,6 +9,9 @@ source $ZSH/oh-my-zsh.sh
 
 # Aliases
 alias 'cat'='bat'
+alias 'gprom'='git pull --rebase origin main'
+alias 'gcob'='git checkout -b'
+alias 'gcom'='git checkout main'
 
 # Starship
 eval "$(starship init zsh)"
