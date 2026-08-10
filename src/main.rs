@@ -27,7 +27,7 @@ fn main() -> std::io::Result<()> {
        "linux/arch/install_yay.sh",
        "linux/arch/install_yay_packages.sh",
        "linux/arch/install_pacman_packages.sh",
-       "linux/arch/copy_config_files.sh"
+       "linux/arch/config/configure_zsh.sh"
    ];
    let os = Command::new("sh").arg("./src/scripts/detect_os.sh").output()?;
    let os_str = String::from_utf8_lossy(&os.stdout);

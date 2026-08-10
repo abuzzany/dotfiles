@@ -6,7 +6,6 @@ yay -S --noconfirm zsh \
                    neovim \
                    obsidian \
 
-
 # Validate if oh-my-zsh is installed, if not, install it
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
   echo "oh-my-zsh not found. Installing oh-my-zsh..."
@@ -14,3 +13,4 @@ if [ ! -d "$HOME/.oh-my-zsh" ]; then
 else
   echo "oh-my-zsh is already installed."
 fi
+
