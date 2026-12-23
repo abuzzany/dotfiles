@@ -346,9 +346,13 @@ hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 -- Switch workspaces with mainMod + ALT + [A-Z]
 -- Move active window to a workspace with mainMod + ALT + SHIFT + [A-Z]
 -- (plain mainMod + letter is taken by other binds)
+-- Workspaces pinned to a monitor; the rest open on the focused one
+local ultrawide = "DP-2"
+local workspaceMonitor = { C = ultrawide, D = ultrawide, M = ultrawide, O = ultrawide }
+
 for i = 1, 26 do
     local letter = string.char(64 + i)
-    hl.workspace_rule({ workspace = tostring(i), default_name = letter })
+    hl.workspace_rule({ workspace = tostring(i), default_name = letter, monitor = workspaceMonitor[letter] })
     hl.bind(mainMod .. " + ALT + " .. letter,         hl.dsp.focus({ workspace = i }))
     hl.bind(mainMod .. " + ALT + SHIFT + " .. letter, hl.dsp.window.move({ workspace = i }))
     -- Right Alt is AltGr (MOD5) on the US international layout
