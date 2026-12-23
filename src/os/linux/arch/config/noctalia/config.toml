@@ -16,7 +16,8 @@ fill_mode = "span"
 
 # macOS-style dock at the bottom showing the open apps
 [dock]
-enabled = true
+enabled   = true
+auto_hide = true # hidden until the pointer reaches the bottom edge
 
 # Label workspaces by name (A-J, set in hypr/hyprland.lua) instead of by ID
 [widget.workspaces]
