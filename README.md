@@ -118,6 +118,8 @@ Workspaces 1-26 are named A-Z, and the Noctalia bar shows the letter instead of 
 | `SUPER + ALT + SHIFT + [A-Z]` | Move the active window to the workspace |
 | `SUPER + [0-9]` | Switch to workspaces A-J |
 | `SUPER + SHIFT + [0-9]` | Move the active window to workspaces A-J |
+| `SUPER + ALT + left` | Move the current workspace to the monitor on the left |
+| `SUPER + ALT + right` | Move the current workspace to the monitor on the right |
 
 Both Alt keys work, including right Alt on the US international layout, where it acts as AltGr.
 
