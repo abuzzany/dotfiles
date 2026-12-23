@@ -312,8 +312,17 @@ hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
+-- Workspaces keep numeric IDs 1-10 but are displayed as letters A-J
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
+    local letter = string.char(64 + i)
+    hl.workspace_rule({ workspace = tostring(i), default_name = letter })
+    -- Same actions with mainMod + ALT + [A-J] (plain mainMod + letter is taken)
+    hl.bind(mainMod .. " + ALT + " .. letter,         hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + ALT + SHIFT + " .. letter, hl.dsp.window.move({ workspace = i }))
+    -- Right Alt is AltGr (MOD5) on the US international layout
+    hl.bind(mainMod .. " + MOD5 + " .. letter,         hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + MOD5 + SHIFT + " .. letter, hl.dsp.window.move({ workspace = i }))
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
