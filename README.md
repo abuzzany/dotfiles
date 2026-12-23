@@ -123,6 +123,29 @@ Workspaces 1-26 are named A-Z, and the Noctalia bar shows the letter instead of 
 
 Both Alt keys work, including right Alt on the US international layout, where it acts as AltGr.
 
+### Startup apps
+
+Hyprland opens these apps at startup, each on its own workspace and without taking focus:
+
+| App | Workspace |
+| --- | --- |
+| Thunderbird | M |
+| Herdr | D |
+| Zen Browser | C |
+| Obsidian | O |
+
+For the first 30 seconds after startup, any window these apps open is sent to its workspace. After that they open wherever they are launched.
+
+The setup script installs Obsidian only. Thunderbird, Herdr (expected at `~/.local/bin/herdr-app`) and Zen Browser (expected as the Flatpak `app.zen_browser.zen`) must be installed separately.
+
+To change the apps or their workspaces, edit the `startupApps` table in `hyprland.lua`.
+
+### Dock
+
+The Noctalia dock is enabled to show the open apps, like the macOS dock. It sits at the bottom of every monitor and stays hidden until the pointer reaches the bottom edge.
+
+It is configured under `[dock]` in `noctalia/config.toml`.
+
 ## What's Included
 
 - `.zshrc`: Zsh configuration file
