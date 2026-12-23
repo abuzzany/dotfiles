@@ -1,0 +1,19 @@
+# Noctalia shell config. Symlink to ~/.config/noctalia/config.toml
+# Ref https://noctalia.dev
+#
+# Settings changed in the Noctalia GUI are written to
+# ~/.local/state/noctalia/settings.toml and override this file.
+
+[theme]
+source            = "community"
+community_palette = "Catppuccin Mocha Blue"
+builtin           = "Noctalia"
+mode              = "dark"
+wallpaper_scheme  = "m3-content"
+
+[wallpaper]
+fill_mode = "span"
+
+# Label workspaces by name (A-J, set in hypr/hyprland.lua) instead of by ID
+[widget.workspaces]
+label_source = "name"
