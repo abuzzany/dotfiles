@@ -73,8 +73,40 @@ local menu        = "noctalia msg panel-toggle launcher"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
+-- Apps opened at startup, each on its own workspace (A = 1 ... Z = 26)
+local startupApps = {
+    { cmd = "thunderbird",                                class = "org.mozilla.Thunderbird", workspace = 13 }, -- M
+    { cmd = os.getenv("HOME") .. "/.local/bin/herdr-app", class = "herdr-app",               workspace = 4 },  -- D
+    { cmd = "flatpak run app.zen_browser.zen",            class = "app.zen_browser.zen",     workspace = 3 },  -- C
+    { cmd = "obsidian",                                   class = "md.obsidian.Obsidian",    workspace = 15 }, -- O
+}
+
+-- How long after startup their windows are still sent to their workspace
+local startupPlacementMs = 30000
+
 hl.on("hyprland.start", function ()
     hl.exec_cmd("noctalia")
+
+    -- Windows are matched by class instead of with exec rules: those rely on
+    -- the PID of the spawned process, which Flatpak apps don't keep.
+    local workspaceByClass = {}
+    for _, app in ipairs(startupApps) do
+        workspaceByClass[app.class] = app.workspace
+        hl.exec_cmd(app.cmd)
+    end
+
+    local placement = hl.on("window.open", function (window)
+        local workspace = window and workspaceByClass[window.initial_class]
+        if not workspace then return end
+        hl.dispatch(hl.dsp.window.move({
+            window    = "address:" .. window.address,
+            workspace = workspace,
+            follow    = false,
+        }))
+    end)
+
+    -- After startup these apps open wherever they are launched, as usual
+    hl.timer(function () placement:remove() end, { timeout = startupPlacementMs, type = "oneshot" })
 end)
 
 
