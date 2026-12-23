@@ -10,7 +10,7 @@
 
 # Dotfiles
 
-This repository contains mydotfiles and scripts to set up a new development environment on macOS.
+This repository contains my dotfiles and scripts to set up a new development environment on macOS or Arch Linux.
 
 ## Overview
 
@@ -22,6 +22,7 @@ This project includes configuration files and setup scripts for:
 - Terminal customization with Powerlevel10k
 - Vim configuration
 - Python environment setup
+- Hyprland and Noctalia shell configuration (Arch Linux)
 
 ## Prerequisites
 
@@ -69,17 +70,56 @@ If you don't have Rust and Cargo installed, follow these steps:
    ./target/release/dotfiles
    ```
 
-   This will execute the following scripts:
-   - Install Oh My Zsh
+   The script detects the operating system and runs the matching steps.
+
+   On macOS:
    - Install Homebrew
    - Install packages listed in the Brewfile
+   - Install Oh My Zsh
    - Copy configuration files (.zshrc and .vimrc) to your home directory
    - Set up terminal configurations
 
-3. After the setup script finishes, run the following command to configure Powerlevel10k:
+   On Arch Linux:
+   - Install yay
+   - Install packages with yay (zsh, bat, fzf, neovim, obsidian) and Oh My Zsh
+   - Install packages with pacman (podman, podman-desktop)
+   - Copy configuration files (.zshrc and .vimrc) to your home directory
+   - Symlink the Hyprland and Noctalia configs into `~/.config`
+
+3. On macOS, after the setup script finishes, run the following command to configure Powerlevel10k:
    ```
    zsh ~/configure_p10k.sh
    ```
+
+## Arch Linux Setup
+
+The Arch setup targets [Hyprland](https://hypr.land/) with the [Noctalia](https://noctalia.dev) shell. The setup script does not install either of them: install both first, then run the script to link their configs.
+
+### Config files
+
+`src/scripts/linux/arch/link_config_files.sh` symlinks these files into `~/.config` (or `$XDG_CONFIG_HOME`):
+
+| Repo file | Linked to |
+| --- | --- |
+| `src/os/linux/arch/config/hypr/hyprland.lua` | `~/.config/hypr/hyprland.lua` |
+| `src/os/linux/arch/config/noctalia/config.toml` | `~/.config/noctalia/config.toml` |
+
+A file that is already linked is skipped. Any other file found at the target is moved to `<name>.bak` before linking. Because they are symlinks, edits in the repo apply after `hyprctl reload` (Hyprland) or `noctalia msg config-reload` (Noctalia).
+
+Settings changed in the Noctalia GUI are written to `~/.local/state/noctalia/settings.toml` and override the linked file.
+
+### Workspaces
+
+Workspaces 1-26 are named A-Z, and the Noctalia bar shows the letter instead of the number.
+
+| Keys | Action |
+| --- | --- |
+| `SUPER + ALT + [A-Z]` | Switch to the workspace |
+| `SUPER + ALT + SHIFT + [A-Z]` | Move the active window to the workspace |
+| `SUPER + [0-9]` | Switch to workspaces A-J |
+| `SUPER + SHIFT + [0-9]` | Move the active window to workspaces A-J |
+
+Both Alt keys work, including right Alt on the US international layout, where it acts as AltGr.
 
 ## What's Included
 
@@ -91,6 +131,12 @@ If you don't have Rust and Cargo installed, follow these steps:
 - `install_homebrew.sh`: Script to install Homebrew
 - `terminal_config.sh`: Script to set up terminal customizations
 - `python_config.sh`: Script to set up Python environment
+- `linux/arch/install_yay.sh`: Script to install yay
+- `linux/arch/install_yay_packages.sh`: Script to install packages with yay
+- `linux/arch/install_pacman_packages.sh`: Script to install packages with pacman
+- `linux/arch/link_config_files.sh`: Script to symlink the Arch config files
+- `hyprland.lua`: Hyprland configuration file
+- `noctalia/config.toml`: Noctalia shell configuration file
 
 ## Customization
 
@@ -99,6 +145,8 @@ Feel free to modify the configuration files and scripts to suit your needs:
 - Add or remove packages in the `Brewfile`
 - Adjust shell aliases and configurations in `.zshrc`
 - Modify vim settings in `.vimrc`
+- Change Hyprland keybinds and workspaces in `hyprland.lua`
+- Add files to link in `link_config_files.sh`
 - Update the list of scripts to run in `src/main.rs`
 
 ## Contributing
@@ -117,3 +165,5 @@ This project is open source and available under the [MIT License](LICENSE).
 - [Python](https://www.python.org/)
 - [Vim](https://www.vim.org/)
 - [Zsh](https://www.zsh.org/)
+- [Hyprland](https://hypr.land/)
+- [Noctalia](https://noctalia.dev)
